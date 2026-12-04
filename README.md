@@ -259,9 +259,6 @@ This software is not intended for clinical diagnosis or automated high-stakes me
 - [x] Kiro specifications, steering and regression hook configuration.
 - [x] Automated offline software validation (reported development run).
 - [ ] Formal independent scientific benchmarking and sensitivity analyses.
-- [ ] Real-world biochemical dataset validation.
-- [ ] Versioned releases and archival research artifacts.
-- [ ] Investigate DOI archiving and manuscript preparation, subject to sufficient evidence.
 
 ## AI Assistance and Accountability
 
