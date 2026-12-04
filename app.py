@@ -228,14 +228,45 @@ if page == "home":
     _demo_mp4 = _ASSETS_DIR / "demo.mp4"
     _has_video = _demo_mp4.exists()
 
-    # Static fallback; real walkthrough uses native accessible player below.
-    st.markdown(
-        '<div class="nl-hero"><div class="nl-hero-static"></div>'
-        '<div class="nl-hero-overlay"></div><div class="nl-hero-content">'
-        '<div class="nl-eyebrow">NecroLab AI · Scientific research</div>'
-        '<h1 class="nl-wordmark">Dead data.<br>Living discoveries.</h1>'
-        '<p class="nl-descriptor">Transform experimental data into reproducible science.</p>'
-        '</div></div>', unsafe_allow_html=True)
+    # Cinematic hero: isolated HTML keeps the video and headline in one layer.
+    if _has_video:
+        from streamlit.components.v1 import html as component_html
+        _video_b64 = base64.b64encode(_demo_mp4.read_bytes()).decode("ascii")
+        _hero_document = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0D0B14;font-family:Arial,sans-serif;color:#F5F3FF}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;background:#0D0B14}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.92}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,20,.94),rgba(13,11,20,.65) 40%,rgba(13,11,20,.08) 85%),linear-gradient(0deg,rgba(13,11,20,.60),transparent 35%);pointer-events:none}
+.copy{position:relative;z-index:1;padding:clamp(24px,4vw,64px);max-width:800px}
+.eyebrow{color:#C4B5FD;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:34px}
+h1{font-size:clamp(36px,5vw,72px);line-height:1.08;letter-spacing:-.035em;margin:0 0 24px;font-weight:700}
+p{font-size:clamp(16px,1.6vw,22px);line-height:1.5;color:#E0DAEA;margin:0;max-width:560px}
+button{position:absolute;right:18px;bottom:18px;z-index:2;background:#171321;color:#F5F3FF;border:1px solid #A49BAF;border-radius:4px;padding:8px 12px;cursor:pointer}
+</style></head><body><section class="hero">
+<video id="film" muted loop playsinline preload="auto" aria-hidden="true" src="data:video/mp4;base64,__VIDEO__"></video>
+<div class="shade"></div><div class="copy"><div class="eyebrow">NecroLab AI · Scientific research</div><h1>Dead data.<br>Living discoveries.</h1><p>Transform experimental data into reproducible science.</p></div>
+<button id="toggle" type="button" aria-label="Play or pause background video">Play</button></section>
+<script>
+const v=document.getElementById('film'), b=document.getElementById('toggle');
+v.muted=true;
+function sync(){b.textContent=v.paused?'Play':'Pause';}
+v.addEventListener('play',sync);v.addEventListener('pause',sync);
+b.addEventListener('click',()=>{if(v.paused){v.play().catch(sync)}else{v.pause()}});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=true;v.play().catch(sync)}
+sync();
+</script></body></html>"""
+        component_html(_hero_document.replace("__VIDEO__", _video_b64), height=540, scrolling=False)
+    else:
+        st.markdown(
+            '<div class="nl-hero"><div class="nl-hero-static"></div>'
+            '<div class="nl-hero-overlay"></div><div class="nl-hero-content">'
+            '<div class="nl-eyebrow">NecroLab AI · Scientific research</div>'
+            '<h1 class="nl-wordmark">Dead data.<br>Living discoveries.</h1>'
+            '<p class="nl-descriptor">Transform experimental data into reproducible science.</p>'
+            '</div></div>', unsafe_allow_html=True)
+
 
     # Launch workspace button via Streamlit (JS anchor won't navigate pages)
     _lc1, _lc2, _lc3 = st.columns([1, 1, 3])
@@ -390,13 +421,13 @@ if page == "home":
     st.markdown(
         "<div class=\"nl-section\" id=\"demo-video\">"
         "<div class=\"nl-section-eyebrow\">Walkthrough</div>"
-        "<h2 class=\"nl-section-title\">See NecroLab AI in action</h2>"
+        "<h2 class=\"nl-section-title\">Inside the world of NecroLab AI</h2>"
         "</div>",
         unsafe_allow_html=True,
     )
     _demo_mp4_path = _ASSETS_DIR / "demo.mp4"
     if _demo_mp4_path.exists():
-        st.video(str(_demo_mp4_path), autoplay=False)
+        st.video(str(_demo_mp4_path), autoplay=True, muted=True, loop=True)
     else:
         st.markdown(
             "<div style=\"background:#171321;border:1px solid rgba(167,139,250,0.14);border-radius:4px;"
