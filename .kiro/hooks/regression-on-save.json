@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Scientific Regression Tests on Src Save",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/].*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "cd C:\\Users\\USER\\necrolab-ai && .venv\\Scripts\\python.exe -m pytest tests/ -q --tb=short -x --ignore=tests/test_eupmc_live.py 2>&1"
+      }
+    }
+  ]
+}

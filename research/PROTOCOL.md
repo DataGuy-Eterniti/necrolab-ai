@@ -1,0 +1,3 @@
+# Proposed research protocol
+
+Evaluate effects of missingness, duplicates and extreme measurements on statistical inference using simulated datasets with known ground truth. Compare available-case, complete-case and fixed rule-based preprocessing against identical operations through NecroLab. Predefine seeds, sample sizes, effect sizes, contamination mechanisms, bias, RMSE, interval coverage, power and Type I error. Separate pilot from confirmatory simulations. Record negative results and compute cost. No benchmark has been executed. Validate real biochemical datasets only after checking licenses, units and independence.

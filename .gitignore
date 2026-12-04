@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.pytest_cache/
+.hypothesis/
+data/private/
+outputs/
+
+build_app.py
