@@ -1,138 +1,298 @@
+<div align="center">
+
 # NecroLab AI
 
-> **Dead Data. Living Discoveries.**
+<img src="assets/banner.png" alt="NecroLab AI — Dead Data. Living Discoveries." width="100%">
 
-NecroLab AI is a CPU-only scientific data analysis platform built for **Kiroween 2026 — Frankenstein Category**.
-It resurrects messy CSV/XLSX datasets through a five-step pipeline: quality diagnostics, statistical tests with assumption checks, live literature search, and reproducible report export.
+### Scientific Data Resurrection and Reproducible Computational Analysis
 
----
+*Dead Data. Living Discoveries.*
 
-## Features
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Framework-Streamlit-red.svg)](https://streamlit.io/)
+[![Offline regression](https://img.shields.io/badge/Reported%20offline%20tests-231%20passed-brightgreen.svg)](#testing-and-validation)
+[![Kiro](https://img.shields.io/badge/Built%20with-Kiro-8957e5.svg)](https://kiro.dev/)
+[![Compute](https://img.shields.io/badge/Compute-CPU%20only-lightgrey.svg)](#technical-architecture)
 
-| Step | Page | Capability |
-|------|------|------------|
-| 1 | Data Resurrection | Upload CSV/XLSX or load the built-in enzyme-kinetics demo |
-| 2 | Data Autopsy | Missing values, duplicates, constant columns, IQR outliers |
-| 3 | Reconstruction | Welch t-test, one-way ANOVA, Pearson/Spearman correlation, correlation matrix — all with assumption checks and effect sizes |
-| 4 | Evidence Fusion | Live Europe PMC literature search (no fabrication) |
-| 5 | Report | Self-contained HTML or Markdown report + JSON reproducibility manifest |
+Kiroween 2026 · Frankenstein Category
 
-**Scientific hardening**
-- SHA-256 dataset hash guards stale-state invalidation — re-uploading the same file never clears approved transforms
-- Reproducibility manifests record dataset hash, transform history, test parameters, and software versions
-- Zero-IQR columns are skipped (not spuriously flagged); zero-variance inputs return an explicit error
-- All statistical tests report p-value, effect size, assumption check results, and limitations
+[Overview](#overview) · [Methodology](#scientific-methodology) · [Installation](#installation) · [Kiro](#kiro-integration) · [Research](#research-direction) · [Citation](#citation)
 
-**Branding**
-- Near-black/silver/purple/emerald cinematic dark theme
-- System sans-serif typography (`-apple-system`, `Segoe UI`, etc.) for body; monospace only for code
+</div>
 
 ---
 
-## Quick Start
+## Overview
+
+NecroLab AI is an open-source, provenance-aware scientific software platform for transforming imperfect experimental datasets into transparent, interpretable and reproducible computational analyses. It combines data-quality diagnostics, human-approved preprocessing, statistical inference, scientific literature discovery and research reporting in a unified environment.
+
+Developed at the intersection of biochemistry, computational biology and scientific software engineering, the platform runs on CPU-only infrastructure without paid application APIs.
+
+## Demonstration
+
+<!-- Add confirmed public deployment and YouTube URLs here before submission. -->
+
+The application includes a synthetic enzyme-kinetics dataset for an end-to-end demonstration. Follow the installation instructions below to run it locally.
+
+## Research Motivation and Objectives
+
+Missing measurements, duplicate observations, extreme values and undocumented preprocessing decisions can influence scientific interpretation. Fragmented analytical workflows can further complicate independent reproduction.
+
+The engineering objective is to provide an accessible analysis platform that preserves data provenance and supports responsible interpretation. Proposed research objectives include evaluating the impact of data-quality defects and preprocessing choices on statistical estimation, uncertainty and hypothesis testing. These are future investigations, not established research findings.
+
+## Scientific Methodology
+
+| Stage | Module | Function |
+|---|---|---|
+| I | Data Resurrection | CSV/XLSX ingestion, demonstration datasets and dataset fingerprinting |
+| II | Data Autopsy | Missing values, duplicates, constant variables and IQR outlier diagnostics |
+| III | Statistical Reconstruction | Statistical tests, assumption checks, effect sizes and visualizations |
+| IV | Evidence Fusion | Traceable scientific literature retrieval through Europe PMC |
+| V | Reproducible Research | HTML/Markdown reports and JSON reproducibility manifests |
+
+### Data integrity and preprocessing
+
+Original data are preserved. Approved transformations are recorded in an audit trail. SHA-256 dataset fingerprinting supports identification and state management; uploading identical data should not unnecessarily reset approved transformations.
+
+The interquartile range (IQR) is Q3 − Q1. Potential outliers are flagged outside Q1 − 1.5 × IQR and Q3 + 1.5 × IQR. Zero-IQR columns are skipped. Flagged observations are not automatically invalid experimental measurements.
+
+### Statistical reconstruction
+
+| Method | Application |
+|---|---|
+| Descriptive statistics | Characterize distributions |
+| Welch's t-test | Compare independent group means |
+| One-way ANOVA | Compare multiple group means |
+| Pearson correlation | Assess linear association |
+| Spearman correlation | Assess rank-based monotonic association |
+| Correlation matrix | Explore multivariable relationships |
+
+Relevant test statistics, p-values, effect sizes, assumption checks and limitations are reported where applicable. Degenerate inputs are handled explicitly. Researchers remain responsible for selecting appropriate methods and interpreting results.
+
+### Evidence and reporting
+
+Europe PMC supplies traceable publication metadata and source links. External connectivity may affect availability. The platform does not fabricate references when retrieval fails.
+
+Reports document analytical methods and results. Machine-readable manifests record dataset fingerprints, transformation histories, statistical parameters and software versions.
+
+## Technical Architecture
+
+```mermaid
+flowchart TD
+    A[CSV or XLSX data] --> B[Data Resurrection]
+    B --> C[Data Autopsy]
+    C --> D[Human review and approved transformations]
+    D --> E[Statistical Reconstruction]
+    E --> F[Research report]
+    G[Europe PMC] --> H[Evidence Fusion]
+    H --> F
+    B --> I[Reproducibility manifest]
+    D --> I
+    E --> I
+    F --> J[HTML and Markdown]
+    I --> K[JSON export]
+```
+
+Scientific computation is separated from the Streamlit presentation layer.
+
+## Installation
+
+Python 3.12 is recommended. No dedicated GPU is required. Internet connectivity is needed for dependency installation and live literature retrieval.
 
 ```bash
-# 1. Clone
-git clone https://github.com/your-org/necrolab-ai
+git clone https://github.com/DataGuy-Eterniti/necrolab-ai.git
 cd necrolab-ai
-
-# 2. Create virtual environment
-python -m venv .venv
-.venv\Scripts\activate        # Windows
-# source .venv/bin/activate   # macOS/Linux
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Launch
-streamlit run app.py
 ```
 
-The app opens at `http://localhost:8501`.
+### Windows PowerShell
 
----
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
 
-## Demo Dataset
-
-`data/demo_enzyme_kinetics.csv` — 152 rows, 9 columns  
-Columns: `sample_id`, `enzyme_type`, `substrate_conc_mM`, `enzyme_activity_U_mL`, `temperature_C`, `pH`, `reaction_time_min`, `replicate`, `batch_id`  
-Realistic imperfections: 4 missing values, 2 duplicate rows, 1 constant column (`batch_id`).
-
----
-
-## Running Tests
+### Linux and macOS
 
 ```bash
-# All tests (excluding live network tests)
-python -m pytest tests/ -q --tb=short
-
-# Include live Europe PMC connectivity test (requires internet)
-python -m pytest tests/ -q --tb=short -m "network or not network"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Expected: **184+ passing**, 0 failing.
+Open http://localhost:8501. Dependency specifications are maintained in [requirements.txt](requirements.txt).
 
----
+## Demonstration Dataset
 
-## Project Structure
+[data/demo_enzyme_kinetics.csv](data/demo_enzyme_kinetics.csv) contains 152 observations and nine variables, with deliberately introduced missing values, duplicates and a constant column.
 
+| Variable | Description |
+|---|---|
+| sample_id | Sample identifier |
+| enzyme_type | Enzyme category |
+| substrate_conc_mM | Substrate concentration |
+| enzyme_activity_U_mL | Enzyme activity |
+| temperature_C | Temperature |
+| pH | Experimental pH |
+| reaction_time_min | Reaction duration |
+| replicate | Replicate identifier |
+| batch_id | Batch identifier |
+
+This synthetic dataset is for software demonstration and validation, not evidence of biological discoveries. See [data provenance](research/DATA_PROVENANCE.md).
+
+## Testing and Validation
+
+Reported offline development regression: **231 passed, 0 failed, 1 skipped, 2 deselected network tests.** This is a historical result, not a live CI badge or validation of subsequent changes.
+
+```bash
+python -m pytest tests/ -q --tb=short -m "not network"
+python -m pytest tests/test_app.py -q --tb=short
+python -m pytest tests/test_properties.py -q --tb=short
 ```
+
+Run external connectivity tests separately:
+
+```bash
+python -m pytest tests/test_eupmc_live.py -q --tb=short
+```
+
+The project uses unit tests, Hypothesis property-based tests and Streamlit AppTest integration tests. Tested properties include transformation idempotency, row-count monotonicity, hash stability, correlation bounds and audit-trail growth. Software tests do not independently establish biological validity.
+
+## Repository Structure
+
+```text
 necrolab-ai/
-├── app.py                   # Streamlit application
-├── requirements.txt         # Python dependencies
-├── data/
-│   └── demo_enzyme_kinetics.csv
+├── .kiro/
+│   ├── specs/necrolab-ai/
+│   ├── steering/
+│   └── hooks/
+├── .streamlit/
 ├── assets/
-│   └── style.css
+├── data/
+├── docs/KIRO_USAGE.md
+├── research/
+│   ├── PROTOCOL.md
+│   ├── DATA_PROVENANCE.md
+│   ├── LIMITATIONS.md
+│   └── EXPERIMENT_LOG.md
 ├── src/
-│   ├── resurrection.py      # Dataset loading & hashing
-│   ├── autopsy.py           # Quality diagnostics
-│   ├── transforms.py        # Explicit transforms with audit trail
-│   ├── reconstruction.py    # Statistical tests
-│   ├── evidence.py          # Europe PMC search
-│   ├── reporter.py          # HTML/Markdown report generation
-│   └── reproducibility.py  # Reproducibility manifest
-└── tests/
-    ├── test_resurrection.py
-    ├── test_autopsy.py
-    ├── test_transforms.py
-    ├── test_reconstruction.py
-    ├── test_evidence.py
-    ├── test_reporter.py
-    ├── test_properties.py   # Property-based tests (Hypothesis)
-    ├── test_reproducibility.py
-    ├── test_app.py          # Streamlit AppTest suite
-    └── test_eupmc_live.py   # Live connectivity tests (network-marked)
+│   ├── resurrection.py
+│   ├── autopsy.py
+│   ├── transforms.py
+│   ├── reconstruction.py
+│   ├── evidence.py
+│   ├── reporter.py
+│   └── reproducibility.py
+├── tests/
+├── app.py
+├── requirements.txt
+├── requirements_deploy.txt
+├── AI_USAGE.md
+├── CITATION.cff
+├── LICENSE
+└── README.md
 ```
 
----
+## Technology Stack
 
-## Dependencies
+| Technology | Application |
+|---|---|
+| Python, Pandas, NumPy | Scientific computing and data manipulation |
+| SciPy | Statistical inference |
+| Streamlit, Plotly | Interactive analytical interface and charts |
+| OpenPyXL | Excel support |
+| Requests, Europe PMC | Scientific literature retrieval |
+| Jinja2 | Report templating |
+| Pytest, Hypothesis, Streamlit AppTest | Automated validation |
+| Kiro IDE | Spec-driven AI-assisted development |
+| Git and GitHub | Version control and distribution |
 
-All CPU-only, no paid APIs, open-source:
+## Kiro Integration
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| streamlit | 1.68+ | Web UI |
-| pandas | 3.1+ | Data manipulation |
-| numpy | 2.5+ | Numerics |
-| scipy | 1.18+ | Statistical tests |
-| plotly | 7.2+ | Interactive charts |
-| openpyxl | 3.1+ | Excel read/write |
-| requests | 2.34+ | Europe PMC API |
-| hypothesis | 6.170+ | Property-based testing |
-| jinja2 | 3.1+ | Report templating |
+NecroLab AI was initiated for Kiroween 2026 in a Kiro spec session. Kiro contributed to requirements, design, implementation tasks, scientific module development and testing.
 
----
+- [Requirements](.kiro/specs/necrolab-ai/requirements.md): functional requirements and correctness properties.
+- [Design](.kiro/specs/necrolab-ai/design.md): architecture, data flow and testing strategy.
+- [Tasks](.kiro/specs/necrolab-ai/tasks.md): ordered implementation plan.
+- [Steering](.kiro/steering/): product, technology and repository conventions.
+- [Regression hook](.kiro/hooks/regression-on-save.json): configured to run regression tests after relevant source-file saves.
+- [Property-based tests](tests/test_properties.py): executable correctness properties derived from the specifications using Hypothesis.
 
-## Competition Context
+See [Kiro usage documentation](docs/KIRO_USAGE.md). ChatGPT assisted with planning, scientific review and later implementation refinements; see [AI usage](AI_USAGE.md).
 
-Built for **Kiroween 2026 — Frankenstein Category** using [Kiro IDE](https://kiro.dev).
-The `.kiro/` directory contains specs (requirements, design, tasks) generated and executed
-with Kiro's spec-driven development workflow.
+## Research Direction
 
----
+Proposed research question: How do data-quality defects and preprocessing strategies influence statistical inference in biochemical datasets?
+
+Future experiments will assess missing-data mechanisms, duplicate and extreme-value contamination, alternative preprocessing methods, estimation bias, RMSE, Type I error, power, confidence interval coverage and computational requirements.
+
+The proposed validation strategy includes controlled synthetic simulations, suitable real-world biochemical datasets, independent baselines, fixed random seeds, ablations, uncertainty quantification and publication-quality figures. Independent benchmarking is not yet complete.
+
+## Research Documentation
+
+| Document | Purpose |
+|---|---|
+| [Protocol](research/PROTOCOL.md) | Research methodology |
+| [Data provenance](research/DATA_PROVENANCE.md) | Dataset origins |
+| [Limitations](research/LIMITATIONS.md) | Scientific and technical constraints |
+| [Experiment log](research/EXPERIMENT_LOG.md) | Development and validation history |
+| [AI usage](AI_USAGE.md) | Development-tool disclosure |
+| [Citation metadata](CITATION.cff) | Software citation information |
+
+## Limitations
+
+- Synthetic demonstration data are not biological evidence.
+- Statistical validity depends on experimental design, assumptions and data quality.
+- Flagged outliers require human scientific judgment.
+- Available methods do not cover all experimental designs.
+- Literature discovery depends on external connectivity.
+- Large datasets may encounter memory or performance constraints.
+- Independent scientific benchmarking remains proposed.
+
+This software is not intended for clinical diagnosis or automated high-stakes medical decisions.
+
+## Roadmap
+
+- [x] Integrated scientific analysis workflows and reproducibility reporting.
+- [x] Kiro specifications, steering and regression hook configuration.
+- [x] Automated offline software validation (reported development run).
+- [ ] Formal independent scientific benchmarking and sensitivity analyses.
+- [ ] Real-world biochemical dataset validation.
+- [ ] Versioned releases and archival research artifacts.
+- [ ] Investigate DOI archiving and manuscript preparation, subject to sufficient evidence.
+
+## AI Assistance and Accountability
+
+Kiro and ChatGPT were used as development tools. Human project ownership, methodological decisions, interpretation and responsibility remain with the author. See [AI_USAGE.md](AI_USAGE.md).
+
+## Citation
+
+Suggested software citation:
+
+Adeniji, E. A. (2026). *NecroLab AI: Scientific Data Resurrection and Reproducible Computational Analysis* [Computer software]. GitHub. https://github.com/DataGuy-Eterniti/necrolab-ai
+
+Please identify the specific Git commit or released version used. See [CITATION.cff](CITATION.cff). No peer-reviewed publication or DOI is claimed.
+
+## Author
+
+Elijah Adetomiwa Adeniji — Biochemistry, computational biology, molecular bioinformatics and artificial intelligence.
+
+[GitHub profile](https://github.com/DataGuy-Eterniti)
+
+## Acknowledgements
+
+Kiro, AWS, the Kiroween organizers, Europe PMC and the open-source scientific Python community.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+
+*Dead Data. Living Discoveries.*
+
+</div>
