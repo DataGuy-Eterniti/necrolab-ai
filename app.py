@@ -160,6 +160,11 @@ if _on_home:
         """<style>
         [data-testid="stSidebar"] { display: none !important; }
         [data-testid="stSidebarCollapsedControl"] { display: none !important; }
+        [data-testid="stMainBlockContainer"] { padding-top: 1.8rem !important; padding-bottom: 2rem !important; }
+        .nl-nav { height: 68px !important; padding: 0 1rem !important; }
+        .nl-nav-brand { font-size: clamp(22px, 2.6vw, 36px) !important; font-weight: 800 !important; letter-spacing: -0.04em !important; }
+        .nl-nav-links a { font-size: 15px !important; }
+        @media(max-width: 768px) { .nl-nav {height: 58px !important;} }
         </style>""",
         unsafe_allow_html=True,
     )
@@ -239,9 +244,9 @@ if page == "home":
 .hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;background:#0D0B14}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.92}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,20,.94),rgba(13,11,20,.65) 40%,rgba(13,11,20,.08) 85%),linear-gradient(0deg,rgba(13,11,20,.60),transparent 35%);pointer-events:none}
-.copy{position:relative;z-index:1;padding:clamp(24px,4vw,64px);max-width:800px}
-.eyebrow{color:#C4B5FD;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:34px}
-h1{font-size:clamp(36px,5vw,72px);line-height:1.08;letter-spacing:-.035em;margin:0 0 24px;font-weight:700}
+.copy{position:relative;z-index:1;padding:clamp(20px,3vw,48px);max-width:800px;transform:translateY(-12px)}
+.eyebrow{color:#C4B5FD;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(34px,4.5vw,64px);line-height:1.08;letter-spacing:-.035em;margin:0 0 24px;font-weight:700}
 p{font-size:clamp(16px,1.6vw,22px);line-height:1.5;color:#E0DAEA;margin:0;max-width:560px}
 button{position:absolute;right:18px;bottom:18px;z-index:2;background:#171321;color:#F5F3FF;border:1px solid #A49BAF;border-radius:4px;padding:8px 12px;cursor:pointer}
 </style></head><body><section class="hero">
@@ -257,7 +262,7 @@ b.addEventListener('click',()=>{if(v.paused){v.play().catch(sync)}else{v.pause()
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=true;v.play().catch(sync)}
 sync();
 </script></body></html>"""
-        component_html(_hero_document.replace("__VIDEO__", _video_b64), height=540, scrolling=False)
+        component_html(_hero_document.replace("__VIDEO__", _video_b64), height=460, scrolling=False)
     else:
         st.markdown(
             '<div class="nl-hero"><div class="nl-hero-static"></div>'
@@ -421,12 +426,13 @@ sync();
     st.markdown(
         "<div class=\"nl-section\" id=\"demo-video\">"
         "<div class=\"nl-section-eyebrow\">Walkthrough</div>"
-        "<h2 class=\"nl-section-title\">Inside the world of NecroLab AI</h2>"
+        "<h2 class=\"nl-section-title\">From raw data to reproducible science</h2>"
         "</div>",
         unsafe_allow_html=True,
     )
-    _demo_mp4_path = _ASSETS_DIR / "demo.mp4"
+    _demo_mp4_path = _ASSETS_DIR / "walkthrough.mp4"
     if _demo_mp4_path.exists():
+        st.caption("Illustrated workflow using synthetic demonstration data; not a live screen recording.")
         st.video(str(_demo_mp4_path), autoplay=True, muted=True, loop=True)
     else:
         st.markdown(
